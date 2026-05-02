@@ -1,0 +1,263 @@
+# =============================================================================
+# NLP Foundations Deep Dive — .gitignore
+# =============================================================================
+
+# ── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+
+# Distribution / Packaging
+.Python
+build/
+dist/
+eggs/
+.eggs/
+*.egg-info/
+*.egg
+MANIFEST
+sdist/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ── Jupyter Notebook ─────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+profile_default/
+ipython_config.py
+
+# ── NumPy / scikit-learn / gensim cache ──────────────────────────────────────
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.joblib
+*.bin
+*.safetensors
+
+# Framework caches
+.gensim_cache/
+.sklearn_cache/
+.nltk_data/
+.cache/
+
+# ── Pretrained / 학습된 embedding ────────────────────────────────────────────
+# Word2Vec / GloVe / FastText / SentencePiece 학습 결과 (Ch3, Ch4, Ch5, Ch6)
+*.vec
+*.kv               # gensim KeyedVectors
+*.model
+*.wv
+*.syn0
+*.syn1
+glove.*.txt
+GoogleNews-vectors-*
+crawl-*-300d-*
+wiki-news-*
+
+# Tokenizer 모델 (Ch5: BPE, WordPiece, Unigram, SentencePiece)
+*.spm              # SentencePiece model
+*.vocab            # SentencePiece vocab
+*.merges           # BPE merges
+tokenizer.json
+tokenizer_config.json
+spiece.model
+
+# ── Corpora / 데이터셋 ───────────────────────────────────────────────────────
+# 학습용 코퍼스 (Wikipedia dump, Common Crawl, KorQuAD, etc.)
+corpora/
+corpus/
+text8
+text8.zip
+enwik9
+enwik9.zip
+wiki-*
+wikipedia-*
+commoncrawl-*
+opensubtitles-*
+news-commentary-*
+
+# Tokenized / preprocessed cache
+tokenized/
+preprocessed/
+*.tok
+*.bpe
+*.detok
+
+# 평가 데이터셋 (Ch7: WordSim-353, SimLex-999, Google analogy, BATS)
+wordsim/
+simlex/
+analogy/
+google-analogy*
+bats/
+mc-30/
+men/
+rare-word/
+rg-65/
+
+# Co-occurrence matrix (GloVe, PPMI: Ch2, Ch4)
+cooccurrence/
+*.cooc
+*.shuf
+*.ppmi
+overflow.bin
+
+# ── Experiment outputs ───────────────────────────────────────────────────────
+# 생성된 시각화·plot (각 챕터)
+# Ch1: Perplexity 비교 (Laplace vs Good-Turing vs Kneser-Ney) · n-gram coverage
+# Ch2: PMI heatmap · LSA topic projection · word-context matrix sparsity
+# Ch3: Skip-gram vs CBOW 학습 곡선 · t-SNE embedding · negative sampling 분포
+# Ch4: GloVe co-occurrence weighting f(x) · vector arithmetic (king-man+woman)
+# Ch5: BPE merge step trace · 한·영·코드 tokenizer compression rate · vocab 크기 ablation
+# Ch6: FastText n-gram 분해 · 형태소 풍부 언어 비교 · classification baseline
+# Ch7: WordSim correlation · analogy accuracy · downstream NER/POS/Sentiment
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.pdf
+*.gif
+*.mp4
+*.webm
+*.webp
+
+# 훈련 결과 / 체크포인트
+results/
+outputs/
+logs/
+checkpoints/
+runs/
+wandb/
+mlruns/
+tensorboard/
+tb_logs/
+*.log
+*.csv
+*.tsv
+*.tfevents.*
+
+# 재현 실험 산출물 (논문별)
+reproductions/harris1954_distributional/*.pkl
+reproductions/deerwester1990_lsa/*.npz
+reproductions/bengio2003_nplm/*.pkl
+reproductions/mikolov2013a_word2vec/*.kv
+reproductions/mikolov2013b_negsampling/*.kv
+reproductions/levy2014_implicit_mf/*.npz
+reproductions/levy2015_distrib_sim/*.pkl
+reproductions/pennington2014_glove/*.kv
+reproductions/bojanowski2017_fasttext/*.bin
+reproductions/joulin2017_fasttext_cls/*.bin
+reproductions/sennrich2016_bpe/*.merges
+reproductions/schuster2012_wordpiece/*.vocab
+reproductions/kudo2018_unigram/*.spm
+reproductions/kudo2018_sentencepiece/*.spm
+reproductions/kim2016_charcnn/*.pkl
+reproductions/peters2018_elmo/*.pkl
+reproductions/chen1999_smoothing/*.pkl
+
+# ── HuggingFace cache (참조 비교용) ──────────────────────────────────────────
+.cache/huggingface/
+hub/
+models--*/
+datasets_cache/
+transformers_cache/
+
+# ── Hyperparameter sweeps ────────────────────────────────────────────────────
+sweeps/
+optuna_studies/
+*.db
+*.sqlite
+*.sqlite3
+
+# ── IDE / Editor ─────────────────────────────────────────────────────────────
+# JetBrains (PyCharm, IntelliJ)
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# VSCode
+.vscode/
+*.code-workspace
+
+# Vim / Emacs
+*.swp
+*.swo
+*~
+\#*\#
+.\#*
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+.directory
+
+# ── Documentation build ──────────────────────────────────────────────────────
+docs/_build/
+docs/generated/
+site/
+.mkdocs_cache/
+
+# ── Secrets / Credentials ────────────────────────────────────────────────────
+.env.local
+.env.*.local
+secrets.py
+credentials.json
+*.pem
+*.key
+hf_token*
+wandb_api_key*
+openai_api_key*
+
+# ── Compiled extensions / build artifacts ────────────────────────────────────
+*.ninja
+*.ninja_log
+*.ninja_deps
+
+# ── Miscellaneous ────────────────────────────────────────────────────────────
+.hypothesis/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+*.mo
+*.pot
+
+# data/ 디렉토리 (학습용 데이터 보존)
+data/
+datasets/
+raw/
+processed/
+!data/.gitkeep
