@@ -8,7 +8,7 @@ $$J(\theta) = -\frac{1}{T}\sum_{t=1}^{T}\sum_{\substack{-m \leq j \leq m \\ j \n
 
 ### 를 **쓰는 것** 과,
 
-### full softmax 의 $O(\lvert V \rvert)$ denominator 가 $\lvert V \rvert = 10^5\!\sim\!10^7$ 에서 bottleneck 임을 알고 **Negative Sampling**
+### full softmax 의 $O(\lvert V \rvert)$ denominator 가 $\lvert V \rvert = 10^5 \sim 10^7$ 에서 bottleneck 임을 알고 **Negative Sampling**
 
 $$\log \sigma(v'^{\top}_{w_O} v_{w_I}) + \sum_{i=1}^{k}\mathbb{E}_{w_i \sim P_n}\!\bigl[\log \sigma(-v'^{\top}_{w_i} v_{w_I})\bigr],\qquad P_n(w) \propto U(w)^{3/4}$$
 
@@ -20,13 +20,13 @@ $$\log \sigma(v'^{\top}_{w_O} v_{w_I}) + \sum_{i=1}^{k}\mathbb{E}_{w_i \sim P_n}
 >
 > $$J = \sum_{i,j} f(X_{ij})\bigl(w_i^{\top}\tilde{w}_j + b_i + \tilde{b}_j - \log X_{ij}\bigr)^2$$
 >
-> *가 어떻게 PMI-like relation 과 vector arithmetic 을 정당화하는지, weighting function $f(x) = (x/x_{\max})^\alpha$ for $x < x_{\max}$, else $1$ 의 **설계 근거** 를 유도할 수 있는 것은 다르다.*
+> *가 어떻게 PMI-like relation 과 vector arithmetic 을 정당화하는지, weighting function* $f(x) = (x/x_{\max})^\alpha$ *for* $x \lt x_{\max}$*, else* $1$ *의* **설계 근거** *를 유도할 수 있는 것은 다르다.*
 >
 > *BPE 를 **"subword tokenization"** 으로 아는 것 과, Sennrich et al. (2016) 의 greedy merge 알고리즘이 어떻게 character 부터 시작해 most frequent pair 를 반복적으로 합쳐 vocabulary 를 만들고, **OOV 문제와 어휘 크기의 trade-off** 를 정확히 분석할 수 있는 것은 다르다.*
 >
-> *Perplexity 를 계산하는 것 과, $\mathrm{PPL} = 2^{H(p,\,q)} = \exp\!\bigl(-\tfrac{1}{T}\sum \log q(w_t \mid w_{<t})\bigr)$ 의 cross-entropy 와 $H(p, q) = H(p) + D_{\mathrm{KL}}(p \,\Vert\, q)$ 관계를 정보이론으로 설명하는 것은 다르다.*
+> *Perplexity 를 계산하는 것 과,* $\mathrm{PPL} = 2^{H(p,\,q)} = \exp\!\bigl(-\tfrac{1}{T}\sum \log q(w_t \mid w_{\lt t})\bigr)$ *의 cross-entropy 와* $H(p, q) = H(p) + D_{\mathrm{KL}}(p \,\Vert\, q)$ *관계를 정보이론으로 설명하는 것은 다르다.*
 >
-> *Kneser-Ney smoothing 을 **"최고 성능 n-gram smoother"** 로 아는 것 과, "lower-order distribution 은 novel context 기반" 이라는 continuation probability $P_{\mathrm{CONT}}(w) \propto \lvert\{u : c(uw) > 0\}\rvert$ 의 동기를 알고 쓰는 것은 다르다.*
+> *Kneser-Ney smoothing 을* **"최고 성능 n-gram smoother"** *로 아는 것 과, "lower-order distribution 은 novel context 기반" 이라는 continuation probability* $P_{\mathrm{CONT}}(w) \propto \lvert\{u : c(uw) > 0\}\rvert$ *의 동기를 알고 쓰는 것은 다르다.*
 
 <br/>
 
@@ -701,6 +701,6 @@ Made with ❤️ by [IQ AI Lab](https://github.com/iq-ai-lab)
 
 <br/>
 
-*"Word2Vec 을 호출하는 것과 — Mikolov 2013 으로 Skip-gram 의 full softmax denominator $O(\lvert V \rvert)$ bottleneck 을 알고 Negative Sampling $\log\sigma(v'^{\top}_{w_O}v_{w_I}) + \sum \mathbb{E}_{w \sim P_n}[\log\sigma(-v'^{\top}_w v_{w_I})]$ 가 NCE 의 단순화임을 한 줄씩 유도 · Levy & Goldberg 2014 로 SGNS 가 shifted PMI matrix $M = \mathrm{PMI} - \log k$ 의 implicit matrix factorization 임을 증명 · Pennington 2014 로 GloVe objective $J = \sum f(X_{ij})(w_i^{\top}\tilde{w}_j + b_i + \tilde{b}_j - \log X_{ij})^2$ 가 ratio formulation 과 homomorphism 한 줄로 도출됨을 유도 · Sennrich 2016 으로 BPE 의 greedy merge 가 어떻게 OOV 를 해결하는지 분석 · Kudo 2018 로 Unigram LM tokenizer 가 EM 으로 어떻게 probabilistic segmentation 을 학습하는지 유도 — 이 모든 '왜' 를 직접 유도할 수 있는 것은 다르다"*
+*"Word2Vec 을 호출하는 것과 — Mikolov 2013 으로 Skip-gram 의 full softmax denominator* $O(\lvert V \rvert)$ *bottleneck 을 알고 Negative Sampling* $\log\sigma(v'^{\top}_{w_O}v_{w_I}) + \sum \mathbb{E}_{w \sim P_n}[\log\sigma(-v'^{\top}_w v_{w_I})]$ *가 NCE 의 단순화임을 한 줄씩 유도 · Levy & Goldberg 2014 로 SGNS 가 shifted PMI matrix* $M = \mathrm{PMI} - \log k$ *의 implicit matrix factorization 임을 증명 · Pennington 2014 로 GloVe objective* $J = \sum f(X_{ij})(w_i^{\top}\tilde{w}_j + b_i + \tilde{b}_j - \log X_{ij})^2$ *가 ratio formulation 과 homomorphism 한 줄로 도출됨을 유도 · Sennrich 2016 으로 BPE 의 greedy merge 가 어떻게 OOV 를 해결하는지 분석 · Kudo 2018 로 Unigram LM tokenizer 가 EM 으로 어떻게 probabilistic segmentation 을 학습하는지 유도 — 이 모든 '왜' 를 직접 유도할 수 있는 것은 다르다"*
 
 </div>
